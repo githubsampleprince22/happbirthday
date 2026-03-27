@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Malwine! 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        #scene {
+            background: linear-gradient(135deg, #E6F1FB 0%, #EEEDFE 50%, #FBEAF0 100%);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 500;
+            margin: 0 0 8px;
+            color: #042C53;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #185FA5;
+            text-align: center;
+            margin: 0 0 2rem;
+        }
+
+        #cake-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        #cake-container svg {
+            width: 200px;
+            height: 180px;
+            margin: 0 auto;
+        }
+
+        .candle-group {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .candle-group:hover {
+            transform: scale(1.05);
+        }
+
+        .flame {
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        #candle-prompt {
+            font-size: 14px;
+            color: #666;
+            margin: 1rem 0 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            border: 0.5px solid rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin: 0 0 1rem;
+        }
+
+        .card-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 0.5px solid rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            margin-top: 0.5rem;
+        }
+
+        button {
+            background: transparent;
+            border: 0.5px solid rgba(0, 0, 0, 0.2);
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 2rem 0;
+        }
+
+        .message-card {
+            background: white;
+            border-radius: 12px;
+            border: 0.5px solid rgba(0, 0, 0, 0.1);
+            padding: 1.25rem;
+        }
+
+        .message-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0 0 8px;
+        }
+
+        .message-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .final-card {
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #378ADD;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .final-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: #042C53;
+            margin: 0 0 1rem;
+        }
+
+        .final-text {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        #confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Envelope Styles */
+        .envelope-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .envelope-svg {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+        }
+
+        .envelope-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Letter Modal */
+        .letter-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .letter-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .letter-content {
+            background: #FFFEF7;
+            border-radius: 8px;
+            padding: 3rem 2.5rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .letter-modal.active .letter-content {
+            transform: scale(1);
+        }
+
+        .letter-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .letter-close:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-header {
+            border-bottom: 2px solid #E6F1FB;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .letter-title {
+            font-size: 24px;
+            font-weight: 500;
+            color: #042C53;
+            margin: 0 0 0.5rem;
+        }
+
+        .letter-date {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .letter-body {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-wrap;
+        }
+
+        .letter-signature {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #E6F1FB;
+            text-align: right;
+            font-style: italic;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .envelope-container {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .envelope-svg {
+                width: 60px;
+                height: 60px;
+            }
+
+            .letter-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="scene">
+            <div class="content-wrapper">
+                <h1>Happy Birthday, Malwine!</h1>
+                <p class="subtitle">March 27, 2026</p>
+
+                <div id="cake-container">
+                    <svg viewBox="0 0 200 180">
+                        <!-- Cake layers -->
+                        <rect x="40" y="100" width="120" height="60" rx="4" fill="#F0997B" stroke="#D85A30"
+                            stroke-width="0.5" />
+                        <rect x="50" y="80" width="100" height="20" rx="4" fill="#ED93B1" stroke="#D4537E"
+                            stroke-width="0.5" />
+                        <rect x="60" y="60" width="80" height="20" rx="4" fill="#AFA9EC" stroke="#7F77DD"
+                            stroke-width="0.5" />
+
+                        <!-- Candles -->
+                        <g id="candle1" class="candle-group">
+                            <rect x="70" y="35" width="8" height="25" rx="1" fill="#FAC775" stroke="#BA7517"
+                                stroke-width="0.5" />
+                            <ellipse cx="74" cy="30" rx="4" ry="6" fill="#F09595" class="flame" />
+                        </g>
+
+                        <g id="candle2" class="candle-group">
+                            <rect x="96" y="35" width="8" height="25" rx="1" fill="#FAC775" stroke="#BA7517"
+                                stroke-width="0.5" />
+                            <ellipse cx="100" cy="30" rx="4" ry="6" fill="#F09595" class="flame" />
+                        </g>
+
+                        <g id="candle3" class="candle-group">
+                            <rect x="122" y="35" width="8" height="25" rx="1" fill="#FAC775" stroke="#BA7517"
+                                stroke-width="0.5" />
+                            <ellipse cx="126" cy="30" rx="4" ry="6" fill="#F09595" class="flame" />
+                        </g>
+
+                        <!-- Decorations -->
+                        <circle cx="60" cy="145" r="3" fill="#85B7EB" />
+                        <circle cx="80" cy="140" r="3" fill="#F5C4B3" />
+                        <circle cx="100" cy="145" r="3" fill="#CECBF6" />
+                        <circle cx="120" cy="140" r="3" fill="#F4C0D1" />
+                        <circle cx="140" cy="145" r="3" fill="#85B7EB" />
+                    </svg>
+                    <p id="candle-prompt">Click the candles to blow them out!</p>
+                </div>
+
+                <div id="wish-section" class="hidden">
+                    <div class="card">
+                        <p class="card-title" style="text-align: center;">🎉 Make a wish! 🎉</p>
+                        <p class="card-text" style="text-align: center;">What are you hoping for this year, Malwine?</p>
+                        <textarea id="wish-input" placeholder="Write your birthday wish here..."></textarea>
+                        <button id="save-wish">Save my wish ✨</button>
+                    </div>
+                </div>
+
+                <div id="messages-section" class="hidden">
+                    <div class="messages-grid">
+                        <div class="message-card">
+                            <p class="message-title" style="color: #7F77DD;">🎨 A year of creativity</p>
+                            <p class="message-text">May this year bring you inspiration, joy in making, and the courage
+                                to create boldly.</p>
+                        </div>
+
+                        <div class="message-card">
+                            <p class="message-title" style="color: #1D9E75;">🌱 Growth and adventure</p>
+                            <p class="message-text">Here's to new experiences, unexpected discoveries, and becoming even
+                                more yourself.</p>
+                        </div>
+
+                        <div class="message-card">
+                            <p class="message-title" style="color: #D4537E;">💝 Connection and love</p>
+                            <p class="message-text">Wishing you deep conversations, warm laughter, and moments that make
+                                your heart full.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="final-message" class="hidden">
+                    <div class="final-card">
+                        <p class="final-title">Happy Birthday, Malwine! 🎂</p>
+                        <p class="final-text">Your wish has been saved in your heart. May this year be filled with all
+                            the things that make you smile, and may you find magic in both the big moments and the small
+                            ones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="confetti-container"></div>
+        </div>
+    </div>
+
+    <!-- Envelope Button -->
+    <div class="envelope-container">
+        <div class="envelope-wrapper envelope-pulse" id="envelope-btn">
+            <svg class="envelope-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="30" width="80" height="50" rx="3" fill="#FBEAF0" stroke="#D4537E" stroke-width="1.5" />
+                <path d="M10 30 L50 60 L90 30" fill="none" stroke="#D4537E" stroke-width="1.5"
+                    stroke-linejoin="round" />
+                <path d="M10 80 L50 50 L90 80" fill="#F4C0D1" stroke="#D4537E" stroke-width="1.5"
+                    stroke-linejoin="round" />
+                <circle cx="75" cy="45" r="8" fill="#F09595" stroke="#E24B4A" stroke-width="1" />
+                <text x="75" y="49" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">💌</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Letter Modal -->
+    <div class="letter-modal" id="letter-modal">
+        <div class="letter-content">
+            <button class="letter-close" id="letter-close">×</button>
+            <div class="letter-header">
+                <h2 class="letter-title">A Special Letter for Malwine</h2>
+                <p class="letter-date">March 27, 2026</p>
+            </div>
+            <div class="letter-body" id="letter-text">
+                Dear Malwine,
+
+                Another year , another new oppurtunities and adventures to your life , and i pray that you will be more
+                happier
+                and more blessed with your family . God has a perfect plan for you and you will make more friends and
+                more memories.
+                and always remember that i will always be there for you no matter what.
+                Happy Birthday! 🎂
+
+                On this special day, I wanted to take a moment to tell you how much you mean to me. Your presence brings
+                light and joy to everyone around you.
+
+                May this year ahead be filled with:
+                - Moments that take your breath away
+                - Dreams that become reality
+                - Adventures that create lasting memories
+                - Love that warms your heart
+
+                Thank you for being the wonderful person you are. Here's to another amazing year of your life!
+
+                With warmest wishes and lots of love,
+
+                Prince
+            </div>
+            <div class="letter-signature">
+                — Written with love ❤️
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop src="song.mp3"></audio>
+
+    <script>
+        // Audio playback logic
+        const bgMusic = document.getElementById('bg-music');
+        let musicStarted = false;
+
+        function playMusic() {
+            if (!musicStarted) {
+                bgMusic.play().then(() => {
+                    musicStarted = true;
+                }).catch(e => console.log('Audio playback prevented:', e));
+            }
+        }
+
+        // Start music on any interaction with the page
+        window.addEventListener('click', playMusic, { once: true });
+        window.addEventListener('touchstart', playMusic, { once: true });
+
+        // Birthday cake interaction
+        let candlesBlown = 0;
+        const totalCandles = 3;
+
+        const candles = ['candle1', 'candle2', 'candle3'];
+        candles.forEach(id => {
+            const candle = document.getElementById(id);
+            const flame = candle.querySelector('.flame');
+
+            candle.addEventListener('click', () => {
+                playMusic();
+                if (flame.style.display !== 'none') {
+                    flame.style.display = 'none';
+                    candlesBlown++;
+
+                    if (candlesBlown === totalCandles) {
+                        setTimeout(() => {
+                            document.getElementById('candle-prompt').textContent = 'All candles blown out! 🎉';
+                            createConfetti();
+                            setTimeout(() => {
+                                document.getElementById('wish-section').classList.remove('hidden');
+                                document.getElementById('wish-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }, 1500);
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        document.getElementById('save-wish').addEventListener('click', () => {
+            const wish = document.getElementById('wish-input').value;
+            if (wish.trim()) {
+                document.getElementById('wish-section').classList.add('hidden');
+                document.getElementById('messages-section').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('final-message').classList.remove('hidden');
+                    document.getElementById('final-message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    createConfetti();
+                }, 500);
+            }
+        });
+
+        // Confetti animation
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#85B7EB', '#AFA9EC', '#F09595', '#97C459', '#FAC775', '#ED93B1'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = Math.random() * 8 + 4 + 'px';
+                confetti.style.height = Math.random() * 8 + 4 + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.opacity = '0.8';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+                container.appendChild(confetti);
+
+                const duration = Math.random() * 3 + 2;
+                const drift = (Math.random() - 0.5) * 100;
+
+                const animation = confetti.animate([
+                    { transform: `translateY(0) translateX(0) rotate(0deg)`, opacity: 0.8 },
+                    { transform: `translateY(500px) translateX(${drift}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Envelope and letter modal
+        const envelopeBtn = document.getElementById('envelope-btn');
+        const letterModal = document.getElementById('letter-modal');
+        const letterClose = document.getElementById('letter-close');
+
+        envelopeBtn.addEventListener('click', () => {
+            playMusic();
+            letterModal.classList.add('active');
+            envelopeBtn.classList.remove('envelope-pulse');
+        });
+
+        letterClose.addEventListener('click', () => {
+            letterModal.classList.remove('active');
+        });
+
+        letterModal.addEventListener('click', (e) => {
+            if (e.target === letterModal) {
+                letterModal.classList.remove('active');
+            }
+        });
+
+        // Stop envelope pulse after first interaction
+        setTimeout(() => {
+            envelopeBtn.classList.remove('envelope-pulse');
+        }, 10000);
+    </script>
+</body>
+
+</html>
